@@ -46,8 +46,8 @@ RETIRED_CONSOLIDATED_TOOL_PATTERN = re.compile(
 
 
 async def call(name, **arguments):
-    _, structured = await srv.mcp.call_tool(name, arguments)
-    return structured["result"]
+    result = await srv.mcp.call_tool(name, arguments)
+    return result.structured_content["result"]
 
 
 def added_id(result):

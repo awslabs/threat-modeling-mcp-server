@@ -10,8 +10,8 @@ import threat_modeling_mcp_server.tools.threat_actor_analyzer as actors
 
 async def call(tool_name, **arguments):
     """Invoke a registered MCP tool and return its text result."""
-    _, structured = await srv.mcp.call_tool(tool_name, arguments)
-    return structured["result"]
+    result = await srv.mcp.call_tool(tool_name, arguments)
+    return result.structured_content["result"]
 
 
 @pytest.fixture

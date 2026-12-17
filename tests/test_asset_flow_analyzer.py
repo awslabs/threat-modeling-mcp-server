@@ -19,8 +19,8 @@ pytestmark = pytest.mark.usefixtures("empty_threat_model_state")
 
 
 async def call(tool_name, **arguments):
-    _, structured = await srv.mcp.call_tool(tool_name, arguments)
-    return structured["result"]
+    result = await srv.mcp.call_tool(tool_name, arguments)
+    return result.structured_content["result"]
 
 
 async def add_components(ctx):

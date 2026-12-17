@@ -8,7 +8,7 @@ import asyncio
 from pathlib import Path
 from typing import Any, Dict, Literal, Optional
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 from pydantic import Field
 from . import threat_model_plan
 from .threat_model_plan import (

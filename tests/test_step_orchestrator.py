@@ -129,11 +129,11 @@ class TestGetPhaseGuidanceTool:
     async def call(**arguments):
         import threat_modeling_mcp_server.server as srv
 
-        _, structured = await srv.mcp.call_tool(
+        result = await srv.mcp.call_tool(
             "manage_workflow",
             {"action": "guidance", **arguments},
         )
-        return structured["result"]
+        return result.structured_content["result"]
 
     @pytest.mark.asyncio
     async def test_explicit_phase(self):

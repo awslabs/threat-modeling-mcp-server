@@ -145,7 +145,7 @@ Add the following to your MCP client configuration:
         "threat-modeling-mcp-server"
       ],
       "env": {
-        "FASTMCP_LOG_LEVEL": "ERROR"
+        "MCPSERVER_LOG_LEVEL": "ERROR"
       },
       "disabled": false,
       "autoApprove": ["manage_workflow","export_threat_model","manage_system_context","manage_assumptions","manage_architecture","manage_threat_actors","manage_trust_boundaries","manage_asset_flows","manage_threats","inspect_data_models","manage_code_validation"]
@@ -166,7 +166,7 @@ Add the following to your MCP client configuration:
         "threat-modeling-mcp-server"
       ],
       "env": {
-        "FASTMCP_LOG_LEVEL": "ERROR"
+        "MCPSERVER_LOG_LEVEL": "ERROR"
       },
       "disabled": false,
       "autoApprove": ["manage_workflow","export_threat_model","manage_system_context","manage_assumptions","manage_architecture","manage_threat_actors","manage_trust_boundaries","manage_asset_flows","manage_threats","inspect_data_models","manage_code_validation"],
@@ -189,7 +189,7 @@ Add the following to your MCP client configuration:
         "threat-modeling-mcp-server"
       ],
       "env": {
-        "FASTMCP_LOG_LEVEL": "ERROR"
+        "MCPSERVER_LOG_LEVEL": "ERROR"
       },
       "disabled": false,
       "autoApprove": ["manage_workflow","export_threat_model","manage_system_context","manage_assumptions","manage_architecture","manage_threat_actors","manage_trust_boundaries","manage_asset_flows","manage_threats","inspect_data_models","manage_code_validation"]
@@ -197,6 +197,8 @@ Add the following to your MCP client configuration:
   }
 }
 ```
+
+`MCPSERVER_LOG_LEVEL` sets the server's log level (`DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`; default `WARNING`). Existing configurations that set `FASTMCP_LOG_LEVEL` keep working; when both are set, `MCPSERVER_LOG_LEVEL` wins.
 
 ### Running with Kiro CLI
 

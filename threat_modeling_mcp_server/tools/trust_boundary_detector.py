@@ -1,7 +1,7 @@
 """Trust Boundary Detection functionality for the Threat Modeling MCP Server."""
 
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 
 
 async def get_trust_boundary_detection_plan_impl(

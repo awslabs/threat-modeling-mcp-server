@@ -5,7 +5,7 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 
 from threat_modeling_mcp_server.models.threat_models import (
     Threat, Mitigation, ThreatCategory, ThreatSeverity, ThreatLikelihood,

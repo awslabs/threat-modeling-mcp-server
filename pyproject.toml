@@ -5,8 +5,8 @@ description = "A Model Context Protocol (MCP) server for threat modeling"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "mcp[cli]>=1.6.0,<2.0.0",
-    "pydantic>=2.10.6",
+    "mcp[cli]>=2.0.0,<3.0.0",
+    "pydantic>=2.12.0",
     "loguru>=0.7.0",
 ]
 license = {text = "Apache-2.0"}

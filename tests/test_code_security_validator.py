@@ -18,8 +18,8 @@ async def call(action, values=None):
     arguments = {"action": action}
     if values is not None:
         arguments["values"] = values
-    _, structured = await srv.mcp.call_tool("manage_code_validation", arguments)
-    return structured["result"]
+    result = await srv.mcp.call_tool("manage_code_validation", arguments)
+    return result.structured_content["result"]
 
 
 async def seed_pair(link=True):

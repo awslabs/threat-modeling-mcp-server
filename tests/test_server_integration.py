@@ -55,6 +55,57 @@ class TestServerContract:
         assert ".extended.json" in documents["README.md"]
         assert "Export Warnings" in documents["README.md"]
 
+    def test_server_identity_sent_to_clients(self):
+        """Instructions must reach clients, not land in the title slot."""
+        import threat_modeling_mcp_server.server as srv
+
+        assert srv.mcp.name == "threat-modeling-mcp-server"
+        assert srv.mcp.instructions == srv.SERVER_INSTRUCTIONS
+        assert srv.mcp.title is None
+        assert srv.mcp.version == srv.resolve_server_version()
+
+
+class TestLogLevelResolution:
+    """MCPSERVER_LOG_LEVEL wins; FASTMCP_LOG_LEVEL keeps old configs working."""
+
+    @pytest.fixture(autouse=True)
+    def clear_log_env(self, monkeypatch):
+        monkeypatch.delenv("MCPSERVER_LOG_LEVEL", raising=False)
+        monkeypatch.delenv("FASTMCP_LOG_LEVEL", raising=False)
+
+    def test_defaults_to_warning(self):
+        import threat_modeling_mcp_server.server as srv
+
+        assert srv.resolve_log_level() == "WARNING"
+
+    def test_legacy_variable_still_honored(self, monkeypatch):
+        import threat_modeling_mcp_server.server as srv
+
+        monkeypatch.setenv("FASTMCP_LOG_LEVEL", "ERROR")
+        assert srv.resolve_log_level() == "ERROR"
+
+    def test_new_variable_takes_precedence(self, monkeypatch):
+        import threat_modeling_mcp_server.server as srv
+
+        monkeypatch.setenv("FASTMCP_LOG_LEVEL", "ERROR")
+        monkeypatch.setenv("MCPSERVER_LOG_LEVEL", "debug")
+        assert srv.resolve_log_level() == "DEBUG"
+
+    @pytest.mark.parametrize("value", ["verbose", "", "  "])
+    def test_unrecognized_value_falls_back_to_default(self, monkeypatch, value):
+        import threat_modeling_mcp_server.server as srv
+
+        monkeypatch.setenv("MCPSERVER_LOG_LEVEL", value)
+        assert srv.resolve_log_level() == "WARNING"
+
+    @pytest.mark.parametrize("value", ["", "  "])
+    def test_blank_new_variable_does_not_mask_legacy(self, monkeypatch, value):
+        import threat_modeling_mcp_server.server as srv
+
+        monkeypatch.setenv("MCPSERVER_LOG_LEVEL", value)
+        monkeypatch.setenv("FASTMCP_LOG_LEVEL", "ERROR")
+        assert srv.resolve_log_level() == "ERROR"
+
 
 class TestStateCollectionIsNotStale:
     """The collector must read live module state, not from-imported values."""
@@ -261,12 +312,12 @@ class TestDocumentationTracksToolRegistry:
         assert f"**{total} tools**" in readme
 
     def test_tools_overview_counts_match_registering_modules(self):
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server.mcpserver import MCPServer
         import threat_modeling_mcp_server.server as srv
 
         per_module = []
         for module in srv.TOOL_MODULES:
-            probe = FastMCP("probe")
+            probe = MCPServer("probe")
             module.register_tools(probe)
             per_module.append(len(probe._tool_manager.list_tools()))
 

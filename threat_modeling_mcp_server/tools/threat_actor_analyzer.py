@@ -2,7 +2,7 @@
 
 from typing import Dict, List, Optional
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 
 from threat_modeling_mcp_server.models.threat_actor_models import (
     ThreatActor, ThreatActorLibrary, ThreatActorType,

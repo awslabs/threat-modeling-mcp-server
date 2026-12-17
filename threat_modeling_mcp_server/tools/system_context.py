@@ -4,7 +4,7 @@ import inspect
 from enum import Enum
 from typing import Any, Dict, List, Literal, Optional, Type, get_args, get_origin
 
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 from pydantic import BaseModel, Field, ValidationError
 
 from threat_modeling_mcp_server.models.models import BusinessContext, GeographicScope

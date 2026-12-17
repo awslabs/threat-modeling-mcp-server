@@ -7,7 +7,7 @@ through manage_system_context.
 from typing import Any, Dict, List, Optional
 
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 
 from threat_modeling_mcp_server.utils.id_utils import next_id, reset_id_counters
 from threat_modeling_mcp_server.validation.enum_validator import validate_enum_with_enhanced_error

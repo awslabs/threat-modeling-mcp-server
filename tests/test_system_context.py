@@ -15,8 +15,8 @@ import threat_modeling_mcp_server.tools.system_context as system_context
 
 async def call(tool_name, **arguments):
     """Invoke a registered MCP tool and return its text result."""
-    _, structured = await srv.mcp.call_tool(tool_name, arguments)
-    return structured["result"]
+    result = await srv.mcp.call_tool(tool_name, arguments)
+    return result.structured_content["result"]
 
 
 
@@ -56,9 +56,9 @@ def ctx():
 class TestUnifiedSystemContextTool:
     """The compact context tool preserves every profile operation."""
     def test_only_the_unified_context_tool_is_registered(self):
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server.mcpserver import MCPServer
 
-        probe = FastMCP("system-context-probe")
+        probe = MCPServer("system-context-probe")
         system_context.register_tools(probe)
         assert [tool.name for tool in probe._tool_manager.list_tools()] == [
             "manage_system_context"
@@ -210,7 +210,7 @@ class TestUnifiedSystemContextTool:
         ({"action": "describe", "section": "bogus"}, "section"),
     ])
     async def test_schema_rejects_unknown_action_or_section(self, arguments, field):
-        from mcp.server.fastmcp.exceptions import ToolError
+        from mcp.server.mcpserver.exceptions import ToolError
 
         with pytest.raises(ToolError) as exc:
             await call("manage_system_context", **arguments)

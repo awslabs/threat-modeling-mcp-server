@@ -214,11 +214,11 @@ class TestWorkflowStatusTool:
 
     @pytest.mark.asyncio
     async def test_registered_tool_returns_a_status(self):
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server.mcpserver import MCPServer
 
         from threat_modeling_mcp_server.tools import step_orchestrator
 
-        mcp = FastMCP("test")
+        mcp = MCPServer("test")
         step_orchestrator.register_tools(mcp)
 
         result = await mcp.call_tool(
@@ -226,8 +226,10 @@ class TestWorkflowStatusTool:
             {"action": "status"},
         )
 
-        assert "Current Phase" in str(result)
-        assert "Overall Completion" in str(result)
+        text = "".join(block.text for block in result.content)
+        assert not result.is_error
+        assert "Current Phase" in text
+        assert "Overall Completion" in text
 
 
 class TestBatchFailuresAreReported:

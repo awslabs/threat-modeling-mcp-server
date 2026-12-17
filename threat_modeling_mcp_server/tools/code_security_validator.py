@@ -5,7 +5,7 @@ import json
 from typing import Any, Dict, List, Literal, Optional
 
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 from pydantic import Field, ValidationError
 
 from threat_modeling_mcp_server.models.code_validation_models import (

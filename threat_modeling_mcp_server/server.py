@@ -6,8 +6,9 @@ It registers all threat modeling tools and runs the server.
 
 import sys
 import os
+from importlib.metadata import PackageNotFoundError, version as package_version
 from loguru import logger
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 # Import modules
 import threat_modeling_mcp_server.tools.system_context as system_context
@@ -27,9 +28,40 @@ TOOL_MODULES = [
 ]
 
 
+LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
+DEFAULT_LOG_LEVEL = "WARNING"
+
+
+def resolve_log_level() -> str:
+    """Resolve the server log level from the environment.
+
+    MCPSERVER_LOG_LEVEL takes precedence. FASTMCP_LOG_LEVEL, the name used
+    before the mcp 2.x migration, is still honored so existing client
+    configurations keep working. A blank variable counts as unset, and an
+    unrecognized value falls back to the default instead of failing startup.
+
+    Returns:
+        One of LOG_LEVELS
+    """
+    for name in ("MCPSERVER_LOG_LEVEL", "FASTMCP_LOG_LEVEL"):
+        level = os.getenv(name, "").strip().upper()
+        if level:
+            return level if level in LOG_LEVELS else DEFAULT_LOG_LEVEL
+    return DEFAULT_LOG_LEVEL
+
+
+def resolve_server_version() -> str:
+    """Return the installed package version, or "" when it is not installed."""
+    try:
+        return package_version("threat-modeling-mcp-server")
+    except PackageNotFoundError:
+        return ""
+
+
 # Set up logging
+LOG_LEVEL = resolve_log_level()
 logger.remove()
-logger.add(sys.stderr, level=os.getenv('FASTMCP_LOG_LEVEL', 'WARNING'))
+logger.add(sys.stderr, level=LOG_LEVEL)
 
 # Server instructions
 SERVER_INSTRUCTIONS = """
@@ -66,7 +98,7 @@ SERVER_INSTRUCTIONS = """
 SERVER_DEPENDENCIES = ['pydantic']
 
 
-def validate_server_instructions(mcp: FastMCP) -> bool:
+def validate_server_instructions(mcp: MCPServer) -> bool:
     """Validate that all tools are properly documented in instructions.
     
     Args:
@@ -95,10 +127,13 @@ def validate_server_instructions(mcp: FastMCP) -> bool:
     return True
 
 
-# Create MCP server instance
-mcp: FastMCP = FastMCP(
+# Create MCP server instance. Only the name is positional: mcp 2.x inserted
+# title and description ahead of instructions in the positional order.
+mcp: MCPServer = MCPServer(
     'threat-modeling-mcp-server',
     instructions=SERVER_INSTRUCTIONS,
+    version=resolve_server_version(),
+    log_level=LOG_LEVEL,
     dependencies=SERVER_DEPENDENCIES,
 )
 

@@ -2,7 +2,7 @@
 
 from typing import Any, Dict, List, Optional, Union
 from loguru import logger
-from mcp.server.fastmcp import Context
+from mcp.server.mcpserver import Context
 from pydantic import ValidationError
 
 from threat_modeling_mcp_server.validation.enum_validator import validate_enum_with_enhanced_error

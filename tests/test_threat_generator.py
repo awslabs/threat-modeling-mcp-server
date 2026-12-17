@@ -427,7 +427,7 @@ class TestListThreats:
     async def test_registered_tool_lists_id_required_by_follow_up_tools(self):
         import threat_modeling_mcp_server.server as srv
 
-        _, added = await srv.mcp.call_tool("manage_threats", {
+        added = await srv.mcp.call_tool("manage_threats", {
             "action": "add",
             "section": "threats",
             "values": {
@@ -437,14 +437,14 @@ class TestListThreats:
                 "threat_impact": "loss of integrity",
             },
         })
-        threat_id = added["result"].split("Threat added with ID: ", 1)[1]
+        threat_id = added.structured_content["result"].split("Threat added with ID: ", 1)[1]
 
-        _, listed = await srv.mcp.call_tool("manage_threats", {
+        listed = await srv.mcp.call_tool("manage_threats", {
             "action": "list",
             "section": "threats",
         })
 
-        assert f"**ID:** {threat_id}" in listed["result"]
+        assert f"**ID:** {threat_id}" in listed.structured_content["result"]
 
     @pytest.mark.asyncio
     async def test_list_threats_filter_by_category(self, mock_context):
